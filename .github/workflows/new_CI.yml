@@ -1,0 +1,57 @@
+name: 下载vnt_s的Release发布
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '请填写下载vnt_s的Release版本号'
+        required: true
+        default: '1.2.13'
+
+env:
+  tags: "${{ github.event.inputs.tag }}"
+
+permissions:
+  contents: write
+  packages: write  # 允许写入 GitHub Container Registry (GHCR)
+jobs:
+ build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下载
+        run: |
+          mkdir -p /opt/dk
+          cd /opt/dk
+          wget -c -O /opt/vnt/vnts-arm64-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-arm64-docker-${{ env.tags }}.tar
+
+          wget -c -O /opt/vnt/vnts-armv6-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-armv6-docker-${{ env.tags }}.tar
+
+          wget -c -O /opt/vnt/vnts-armv7-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-armv7-docker-${{ env.tags }}.tar
+          
+          wget -c -O /opt/vnt/vnts-i386-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-i386-docker-${{ env.tags }}.tar
+          
+          wget -c -O /opt/vnt/vnts-x86_64-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-x86_64-docker-${{ env.tags }}.tar
+
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-aarch64-apple-darwin
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-aarch64-unknown-linux-musl
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-arm-unknown-linux-musleabi
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-arm-unknown-linux-musleabihf
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-armv7-unknown-linux-musleabi
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-armv7-unknown-linux-musleabihf
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-i686-pc-windows-msvc.exe
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-i686-unknown-linux-musl
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-mips-unknown-linux-musl
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-mipsel-unknown-linux-musl
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-x86_64-apple-darwin
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-x86_64-pc-windows-msvc.exe
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-x86_64-unknown-freebsd
+          wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-x86_64-unknown-linux-musl
+
+      - name: 发布docker镜像到Release
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: /opt/dk/*
+          tag: ${{ env.tags }}
+          overwrite: true
+          file_glob: true

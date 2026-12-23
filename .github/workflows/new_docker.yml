@@ -1,0 +1,42 @@
+name: 下载vnt_s的docker镜像发布
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '请填写打包镜像的版本号'
+        required: true
+        default: ''
+
+env:
+  tags: "${{ github.event.inputs.tag }}"
+
+permissions:
+  contents: write
+  packages: write  # 允许写入 GitHub Container Registry (GHCR)
+jobs:
+ build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下载
+        run: |
+          mkdir -p /opt/dk
+          cd /opt/dk
+          wget -c -O /opt/vnt/vnts-arm64-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-arm64-docker-${{ env.tags }}.tar
+
+          wget -c -O /opt/vnt/vnts-armv6-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-armv6-docker-${{ env.tags }}.tar
+
+          wget -c -O /opt/vnt/vnts-armv7-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-armv7-docker-${{ env.tags }}.tar
+          
+          wget -c -O /opt/vnt/vnts-i386-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-i386-docker-${{ env.tags }}.tar
+          
+          wget -c -O /opt/vnt/vnts-x86_64-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-x86_64-docker-${{ env.tags }}.tar
+
+      - name: 发布docker镜像到Release
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: /opt/dk/*.tar
+          tag: ${{ env.tags }}
+          overwrite: true
+          file_glob: true

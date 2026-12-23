@@ -22,15 +22,15 @@ jobs:
         run: |
           mkdir -p /opt/dk
           cd /opt/dk
-          wget -c -O /opt/vnt/vnts-arm64-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-arm64-docker-${{ env.tags }}.tar
+          wget -c -O /opt/dk/vnts-arm64-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-arm64-docker-${{ env.tags }}.tar
 
-          wget -c -O /opt/vnt/vnts-armv6-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-armv6-docker-${{ env.tags }}.tar
+          wget -c -O /opt/dk/vnts-armv6-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-armv6-docker-${{ env.tags }}.tar
 
-          wget -c -O /opt/vnt/vnts-armv7-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-armv7-docker-${{ env.tags }}.tar
+          wget -c -O /opt/dk/vnts-armv7-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-armv7-docker-${{ env.tags }}.tar
           
-          wget -c -O /opt/vnt/vnts-i386-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-i386-docker-${{ env.tags }}.tar
+          wget -c -O /opt/dk/vnts-i386-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-i386-docker-${{ env.tags }}.tar
           
-          wget -c -O /opt/vnt/vnts-x86_64-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-x86_64-docker-${{ env.tags }}.tar
+          wget -c -O /opt/dk/vnts-x86_64-docker-${{ env.tags }}.tar https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-x86_64-docker-${{ env.tags }}.tar
 
           wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-aarch64-apple-darwin
           wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-aarch64-unknown-linux-musl
@@ -46,6 +46,8 @@ jobs:
           wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-x86_64-pc-windows-msvc.exe
           wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-x86_64-unknown-freebsd
           wget https://github.com/lmq8267/vnt_s/releases/download/${{ env.tags }}/vnts-x86_64-unknown-linux-musl
+
+          ls .
 
       - name: 发布docker镜像到Release
         uses: svenstaro/upload-release-action@v2
